@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1a5e3a">
+    <meta name="description" content="My Ramadan Companion - Track your prayers, fasting, and spiritual progress">
+    
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icons/icon-72x72.png">
+    <link rel="apple-touch-icon" href="icons/icon-152x152.png">
+    
+    <title>My Ramadan Companion</title>
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Islamic Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Ramadan Phase Banner -->
+        <div class="phase-banner" id="phaseBanner">
+            <div class="phase-content">
+                <span id="ramadanDay">Day 1</span>
+                <span id="ramadanPhase" class="phase-text">Rehmat</span>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar" id="ramadanProgress"></div>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <header class="app-header">
+            <h1><span class="arabic">﷽</span> My Ramadan Companion</h1>
+            <div class="date-display" id="currentDate"></div>
+        </header>
+
+        <!-- Main Navigation -->
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-tab="prayer">Prayer</button>
+            <button class="tab-btn" data-tab="fasting">Fasting</button>
+            <button class="tab-btn" data-tab="quran">Quran</button>
+            <button class="tab-btn" data-tab="dhikr">Dhikr</button>
+            <button class="tab-btn" data-tab="charity">Charity</button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Prayer Tracker Tab -->
+            <section id="prayer" class="tab-content active">
+                <h2>Daily Prayer Tracker</h2>
+                <div class="prayer-grid">
+                    <div class="prayer-card" data-prayer="fajr">
+                        <h3>Fajr</h3>
+                        <div class="checkbox-container">
+                            <input type="checkbox" id="fajr" class="prayer-checkbox">
+                            <label for="fajr" class="checkmark"></label>
+                        </div>
+                        <p class="time">Before sunrise</p>
+                    </div>
+                    <!-- Repeat for Zuhr, Asr, Maghrib, Isha, Taraweeh -->
+                    <div class="prayer-card" data-prayer="zuhr">
+                        <h3>Zuhr</h3>
+                        <div class="checkbox-container">
+                            <input type="checkbox" id="zuhr" class="prayer-checkbox">
+                            <label for="zuhr" class="checkmark"></label>
+                        </div>
+                        <p class="time">Afternoon</p>
+                    </div>
+                    <div class="prayer-card" data-prayer="asr">
+                        <h3>Asr</h3>
+                        <div class="checkbox-container">
+                            <input type="checkbox" id="asr" class="prayer-checkbox">
+                            <label for="asr" class="checkmark"></label>
+                        </div>
+                        <p class="time">Late afternoon</p>
+                    </div>
+                    <div class="prayer-card" data-prayer="maghrib">
+                        <h3>Maghrib</h3>
+                        <div class="checkbox-container">
+                            <input type="checkbox" id="maghrib" class="prayer-checkbox">
+                            <label for="maghrib" class="checkmark"></label>
+                        </div>
+                        <p class="time">After sunset</p>
+                    </div>
+                    <div class="prayer-card" data-prayer="isha">
+                        <h3>Isha</h3>
+                        <div class="checkbox-container">
+                            <input type="checkbox" id="isha" class="prayer-checkbox">
+                            <label for="isha" class="checkmark"></label>
+                        </div>
+                        <p class="time">Night</p>
+                    </div>
+                    <div class="prayer-card" data-prayer="taraweeh">
+                        <h3>Taraweeh</h3>
+                        <div class="checkbox-container">
+                            <input type="checkbox" id="taraweeh" class="prayer-checkbox">
+                            <label for="taraweeh" class="checkmark"></label>
+                        </div>
+                        <p class="time">After Isha</p>
+                    </div>
+                </div>
+                <div class="daily-progress">
+                    <h3>Today's Progress</h3>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="prayerProgress"></div>
+                    </div>
+                    <p id="prayerCount">0/6 prayers completed</p>
+                </div>
+            </section>
+
+            <!-- Fasting Tracker Tab -->
+            <section id="fasting" class="tab-content">
+                <h2>Roza Tracker</h2>
+                <div class="fasting-container">
+                    <div class="fasting-card">
+                        <h3>Sehri</h3>
+                        <div class="checkbox-container large">
+                            <input type="checkbox" id="sehri" class="fasting-checkbox">
+                            <label for="sehri" class="checkmark"></label>
+                        </div>
+                        <button class="time-btn" id="setSehriTime">Set Time</button>
+                        <p id="sehriTime">Not set</p>
+                    </div>
+                    <div class="fasting-card">
+                        <h3>Iftar</h3>
+                        <div class="checkbox-container large">
+                            <input type="checkbox" id="iftar" class="fasting-checkbox">
+                            <label for="iftar" class="checkmark"></label>
+                        </div>
+                        <button class="time-btn" id="setIftarTime">Set Time</button>
+                        <p id="iftarTime">Not set</p>
+                    </div>
+                    <div class="fasting-card">
+                        <h3>Roza Complete</h3>
+                        <div class="checkbox-container large">
+                            <input type="checkbox" id="rozaComplete" class="fasting-checkbox">
+                            <label for="rozaComplete" class="checkmark"></label>
+                        </div>
+                        <p class="completion-text">Day Completed</p>
+                    </div>
+                </div>
+                <div class="fasting-stats">
+                    <div class="stat">
+                        <h4>Total Rozas</h4>
+                        <p id="totalRozas">0</p>
+                    </div>
+                    <div class="stat">
+                        <h4>Consecutive</h4>
+                        <p id="consecutiveRozas">0</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quran Tracker Tab -->
+            <section id="quran" class="tab-content">
+                <h2>Quran Tracker</h2>
+                <div class="quran-tracker">
+                    <div class="tracker-item">
+                        <h3>Tilawat</h3>
+                        <div class="counter">
+                            <button class="counter-btn minus">−</button>
+                            <input type="number" id="tilawatPages" value="0" min="0" max="20">
+                            <button class="counter-btn plus">+</button>
+                        </div>
+                        <p>Pages Today</p>
+                    </div>
+                    <div class="tracker-item">
+                        <h3>Translation</h3>
+                        <div class="counter">
+                            <button class="counter-btn minus">−</button>
+                            <input type="number" id="translationPages" value="0" min="0" max="20">
+                            <button class="counter-btn plus">+</button>
+                        </div>
+                        <p>Pages Today</p>
+                    </div>
+                    <div class="tracker-item">
+                        <h3>Tafseer</h3>
+                        <div class="counter">
+                            <button class="counter-btn minus">−</button>
+                            <input type="number" id="tafseerPages" value="0" min="0" max="20">
+                            <button class="counter-btn plus">+</button>
+                        </div>
+                        <p>Pages Today</p>
+                    </div>
+                </div>
+                <div class="quran-goal">
+                    <h3>Daily Goal: <span id="quranGoal">20</span> pages</h3>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="quranProgress"></div>
+                    </div>
+                    <p id="quranSummary">Total today: 0 pages</p>
+                </div>
+            </section>
+
+            <!-- Dhikr Counter Tab -->
+            <section id="dhikr" class="tab-content">
+                <h2>Dhikr Counter</h2>
+                <div class="dhikr-container">
+                    <div class="dhikr-card">
+                        <h3>Tasbih</h3>
+                        <div class="dhikr-counter">
+                            <button class="dhikr-btn minus">−</button>
+                            <div class="count-display" id="tasbihCount">0</div>
+                            <button class="dhikr-btn plus">+</button>
+                        </div>
+                        <button class="reset-btn" data-dhikr="tasbih">Reset</button>
+                        <p class="dhikr-text">Subhanallah (33x)</p>
+                    </div>
+                    <div class="dhikr-card">
+                        <h3>Tahmid</h3>
+                        <div class="dhikr-counter">
+                            <button class="dhikr-btn minus">−</button>
+                            <div class="count-display" id="tahmidCount">0</div>
+                            <button class="dhikr-btn plus">+</button>
+                        </div>
+                        <button class="reset-btn" data-dhikr="tahmid">Reset</button>
+                        <p class="dhikr-text">Alhamdulillah (33x)</p>
+                    </div>
+                    <div class="dhikr-card">
+                        <h3>Takbir</h3>
+                        <div class="dhikr-counter">
+                            <button class="dhikr-btn minus">−</button>
+                            <div class="count-display" id="takbirCount">0</div>
+                            <button class="dhikr-btn plus">+</button>
+                        </div>
+                        <button class="reset-btn" data-dhikr="takbir">Reset</button>
+                        <p class="dhikr-text">Allahu Akbar (33x)</p>
+                    </div>
+                </div>
+                <div class="dhikr-total">
+                    <h3>Total Dhikr Today</h3>
+                    <div class="total-count" id="totalDhikr">0</div>
+                </div>
+            </section>
+
+            <!-- Charity Tracker Tab -->
+            <section id="charity" class="tab-content">
+                <h2>Charity Tracker</h2>
+                <div class="charity-container">
+                    <div class="charity-card">
+                        <h3>Zakat</h3>
+                        <div class="amount-input">
+                            <span>$</span>
+                            <input type="number" id="zakatAmount" placeholder="0.00" min="0" step="0.01">
+                        </div>
+                        <button class="save-btn" data-charity="zakat">Save</button>
+                        <p id="zakatTotal">Total: $0.00</p>
+                    </div>
+                    <div class="charity-card">
+                        <h3>Sadaqah</h3>
+                        <div class="amount-input">
+                            <span>$</span>
+                            <input type="number" id="sadaqahAmount" placeholder="0.00" min="0" step="0.01">
+                        </div>
+                        <button class="save-btn" data-charity="sadaqah">Save</button>
+                        <p id="sadaqahTotal">Total: $0.00</p>
+                    </div>
+                </div>
+                <div class="charity-summary">
+                    <h3>Ramadan Charity Total</h3>
+                    <div class="total-amount" id="totalCharity">$0.00</div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Motivation Section -->
+        <div class="motivation-section">
+            <div class="motivation-card">
+                <h3 id="motivationTitle">Ramadan Reminder</h3>
+                <p id="motivationText">The first 10 days of Ramadan are the days of mercy...</p>
+                <div class="arabic-text" id="arabicDua">اللهم أعني على صيامه وقيامه</div>
+            </div>
+        </div>
+
+        <!-- Install Prompt -->
+        <div class="install-prompt" id="installPrompt">
+            <p>Install My Ramadan Companion for offline access</p>
+            <button id="installBtn">Install</button>
+            <button id="closeInstall">Later</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Register service worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registered');
+                    })
+                    .catch(err => {
+                        console.log('ServiceWorker registration failed:', err);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
